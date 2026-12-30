@@ -1,0 +1,1422 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Geodesic spectral densities under changes of frame]
+{Sharp high-frequency decay under changes of frame}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim
+Benin School of Computer Science and Engineering, The Hebrew
+University of Jerusalem, Jerusalem, Israel. Work done while in
+research partnership with Axia (BRAG Research Partnership).}
+
+\date{December 2026}
+\subjclass[2020]{37D40, 37A30, 22E46}
+\keywords{Geodesic flow, horocycle flow, spectral density,
+stationary phase, compact hyperbolic surface}
+
+\pagestyle{plain}
+
+\setlength{\emergencystretch}{2em}
+\begin{document}
+
+\begin{abstract}
+Let $f$ be a smooth complex-valued function of mean zero on the
+unit tangent bundle of a closed hyperbolic surface. We prove that
+the supremum of the geodesic spectral densities of its right
+translates at angular frequency $E$ is
+$\mathcal A(f)/|E|+O_M(\|f\|_{C^8}^2/|E|^2)$.
+The coefficient $\mathcal A(f)$ is the supremum, over rotations
+of $f$ and nonzero horocycle frequencies, of the horocycle
+spectral density multiplied by the absolute frequency.
+It is a maximum, and it is positive for every nonzero $f$. The group
+supremum is an even function of the frequency.
+\end{abstract}
+
+\maketitle
+\thispagestyle{plain}
+
+\section{Introduction}\label{sec:introduction}
+
+Write \phantomsection\label{nt:real}$\mathbb R$ for the real
+numbers and \phantomsection\label{nt:complex}$\mathbb C$ for the
+complex numbers. Let
+\phantomsection\label{nt:PSL}$\mathrm{PSL}_2(\mathbb R)$
+be the group of real matrices of determinant one modulo the
+two scalar matrices of determinant one. Put
+\phantomsection\label{nt:group}$\mathcal G=\mathrm{PSL}_2(\mathbb R)$.
+Let \phantomsection\label{nt:Gamma}$\Gamma$ be a torsion-free
+cocompact lattice in $\mathcal G$ and let
+\phantomsection\label{nt:M}$M=\Gamma\backslash\mathcal G$.
+This is the unit tangent bundle of a closed connected oriented
+surface of curvature $-1$. Denote Liouville probability on $M$
+by \phantomsection\label{nt:L}$L$, and write $L(f)=\int_M f\,dL$.
+
+For a frame \phantomsection\label{nt:frame}$x\in\mathcal G$
+and a point \phantomsection\label{nt:y}$y\in M$, define
+\phantomsection\label{nt:R}$R_xf(y)=f(yx)$.
+These operators are unitary and their products follow the
+group multiplication in the same order.
+For a second function \phantomsection\label{nt:vector}$v$ we use
+\phantomsection\label{nt:inner}$\langle f,v\rangle
+=\int_M f\overline v\,dL$, linear in the first argument.
+Here \phantomsection\label{nt:bar}$\overline v$ denotes complex
+conjugation.
+
+For geodesic time \phantomsection\label{nt:s}$s\in\mathbb R$,
+let \phantomsection\label{nt:g}$g_s$ be the diagonal element
+\[
+ g_s=\begin{pmatrix}
+ e^{s/2}&0\\0&e^{-s/2}
+ \end{pmatrix}.
+\]
+For horocycle time \phantomsection\label{nt:b}$b\in\mathbb R$,
+let \phantomsection\label{nt:h}$h_b$ be the lower unipotent element
+\[
+ h_b=\begin{pmatrix}1&0\\b&1\end{pmatrix}.
+\]
+Thus \phantomsection\label{nt:Rg}$R_{g_s}$ is the geodesic flow
+on functions and \phantomsection\label{nt:Rh}$R_{h_b}$ is the
+lower horocycle flow.
+The image of the rotation group modulo its scalar matrices is
+\phantomsection\label{nt:PSO}$\mathrm{PSO}(2)$.
+Write \phantomsection\label{nt:K}$K=\mathrm{PSO}(2)$.
+
+We use \phantomsection\label{nt:i}$i$ for the imaginary unit,
+\phantomsection\label{nt:pi}$\pi$ for the circular constant,
+\phantomsection\label{nt:e}$e$ for the base of the natural
+logarithm, and \phantomsection\label{nt:log}$\log$ for that
+logarithm. The notation \phantomsection\label{nt:exp}$\exp$
+denotes the exponential, including the matrix exponential.
+The differential \phantomsection\label{nt:diff}$d$ denotes
+Lebesgue integration in a real variable unless a measure is
+specified.
+
+Fix \phantomsection\label{nt:f}$f\in C^\infty(M;\mathbb C)$
+with $L(f)=0$, where
+\phantomsection\label{nt:smooth}$C^\infty$ denotes smoothness
+of every order. At angular frequency
+\phantomsection\label{nt:E}$E\in\mathbb R$ define the geodesic
+spectral density \phantomsection\label{nt:d}$d_G(f;E)$ by
+\begin{equation}\label{eq:density}
+ d_G(f;E)=\frac1{2\pi}\int_{\mathbb R}
+       e^{-iEs}\langle R_{g_s}f,f\rangle\,ds .
+\end{equation}
+We prove absolute convergence in Section~\ref{sec:model}.
+
+For every fixed $x$, the density $d_G(R_xf;E)$ decreases faster
+than every inverse power of $|E|$. The constants in these estimates
+depend on $x$. We ask how large the density can be when $x$ is
+allowed to vary with $E$.
+
+For a rotation \phantomsection\label{nt:k}$k\in K$ write
+\phantomsection\label{nt:Rk}$R_k$ for its action on functions
+and put \phantomsection\label{nt:v}$v_k=R_kf$.
+Let \phantomsection\label{nt:xi}$\xi$ denote horocycle angular
+frequency. Write \phantomsection\label{nt:rho}$\rho_k$ for the
+horocycle spectral density of $v_k$, with the convention
+\begin{equation}\label{eq:horoconvention}
+ \langle R_{h_b}v_k,v_k\rangle
+    =\int_{\mathbb R}e^{ib\xi}\rho_k(\xi)\,d\xi .
+\end{equation}
+We use its continuous representative away from zero, constructed
+in Section~\ref{sec:model}. Define
+\phantomsection\label{nt:A}$\mathcal A(f)$ by
+\begin{equation}\label{eq:constant}
+ \mathcal A(f)=\sup_{\substack{k\in K\\\xi\ne0}}
+                      |\xi|\rho_k(\xi).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+On the fixed compact quotient $M$, for every
+$f\in C^\infty(M;\mathbb C)$ with $L(f)=0$ and every real
+$E$ with $|E|\ge1$,
+\begin{equation}\label{eq:main}
+ \sup_{x\in\mathcal G}d_G(R_xf;E)
+    =\frac{\mathcal A(f)}{|E|}
+      +O_M\left(\frac{\|f\|_{C^8}^2}{|E|^2}\right).
+\end{equation}
+With the norm of \eqref{eq:smoothnorm}, there is a constant
+$C_M$ depending only on $M$ such that
+\[
+ 0\le\mathcal A(f)\le C_M\|f\|_{C^8}^2.
+\]
+The supremum in \eqref{eq:constant} is attained when $f\ne0$, and then
+$\mathcal A(f)>0$.
+\end{theorem}
+
+In particular, for each nonzero centered smooth function the
+supremum has order $|E|^{-1}$ at both ends of the frequency axis.
+The function may have components in several irreducible
+representations.
+
+In fact the supremum is even at every frequency. The rotation
+\phantomsection\label{nt:W}$W$ represented by
+$\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+\leavevmode\phantomsection\label{nt:back}%
+satisfies $W^{-1}g_sW=g_{-s}$. Unitarity and a change of variable
+in \eqref{eq:density} give
+\[
+ d_G(R_{Wx}f;E)=d_G(R_xf;-E).
+\]
+Left multiplication by $W$ permutes the frames, proving the
+assertion.
+
+\subsection{Relation to scalar oscillatory integrals}
+
+Michel and Venkatesh \cite[Section 3.1.13]{MV} consider a smooth
+compactly supported amplitude on the positive half-line multiplied
+by a multiplicative character and an additive character.
+Their discussion identifies the stationary scale. The expected
+inverse square-root contribution occurs when the stationary point
+lies in the interior of the support and the amplitude there is
+nonzero. Their local conductor estimates
+\cite[Lemma 3.1.14]{MV} allow losses in the exponent.
+
+For the real Kirillov model, Wu
+\cite[arXiv v2, Lemma 3.9(1), p.~14]{Wu} takes a fixed nonzero
+scalar Schwartz function on the positive multiplicative half-line.
+In his option (A), the translation is chosen using a point where
+the modulus of the function is maximal. This gives an inverse
+square-root lower bound for sufficiently large absolute character
+parameter. An upper estimate under the corresponding conditions
+appears in \cite[arXiv v2, Lemma 3.14(1)]{Wu}.
+
+These results concern one scalar function at a time. The upper bounds in
+\cite{MV} lose a small power, and \cite[arXiv v2, Lemma 3.9(1)]{Wu} states the order $|E|^{-1/2}$ of the scalar
+integral at one chosen translation. Neither statement gives the supremum over the group for a function on
+$M$, whose components in infinitely many representations enter together.
+The new ingredient here is an estimate which does not depend on the frame. For
+$|E|\ge1$, every rotation $k$ and every $b\ne0$ we show that
+\[
+ \Bigl|d_G(R_{h_b}v_k;E)-\frac1{|b|}\rho_k(-E/b)\Bigr|
+   \le C_M\frac{\|f\|_{C^8}^2}{|E|^2} .
+\]
+The left side compares the two flows at a single frequency, and the supremum
+over $b$ and $k$ can then be taken term by term. The uniformity rests on a
+bound for the spectral coordinates in $L^1$ near zero horocycle frequency.
+
+The choice of translation in our lower bound is the same
+stationary-point construction. The question here concerns the
+squared norm of a vector integral, with its multiplicities, for
+all translations and rotations of a given smooth function.
+We obtain a pointwise approximation uniform in the translation,
+including translations tending to zero or to infinity.
+Its leading term determines the coefficient in \eqref{eq:main}.
+We calculate the normalization directly.
+
+Flaminio and Forni \cite[Theorem 1.5]{FF} established the deviation
+expansion for horocycle averages on compact hyperbolic surfaces.
+We use the quantitative formulation of Ravotti
+\cite[Theorem 2]{Ravotti} to control the small horocycle
+frequencies. The multiplicative spectral models for the individual
+representations are described, for example, by Tanis and Vishe
+\cite[Sections 2.2.1--2.2.3]{TV}.
+We construct the required coordinates directly on the centered
+Hilbert space, retaining both spectral signs.
+
+Section~\ref{sec:model} establishes the spectral coordinates and
+the estimates needed for pointwise densities.
+Section~\ref{sec:phase} proves the uniform oscillatory integral
+estimate. Section~\ref{sec:proof} proves Theorem~\ref{thm:main}
+and gives explicit frames realizing the sharp order.
+
+\section{Model}\label{sec:model}
+
+\subsection{Norms and horocycle averages}
+
+For a traceless real matrix \phantomsection\label{nt:Z}$Z$,
+also write $Z$ for the derivative of $R_{\exp(sZ)}$ at zero.
+Let \phantomsection\label{nt:Frob}$\|Z\|_{\mathrm F}$ be the
+square root of the sum of the squares of the matrix entries.
+For a nonnegative integer \phantomsection\label{nt:m}$m$,
+define \phantomsection\label{nt:Cm}$\|v\|_{C^m}$ by
+\begin{equation}\label{eq:smoothnorm}
+ \|v\|_{C^m}
+ =\max_{0\le j\le m}
+   \sup_{\|Z_1\|_{\mathrm F},\ldots,\|Z_j\|_{\mathrm F}\le1}
+      \|Z_1\cdots Z_jv\|_\infty .
+\end{equation}
+Here \phantomsection\label{nt:j}$j$ is the derivative order,
+\phantomsection\label{nt:Zfirst}$Z_1$ is the first matrix
+in a nonempty word, and
+\phantomsection\label{nt:Zlast}$Z_j$ is its last matrix.
+The empty word is the identity operator
+\phantomsection\label{nt:identity}$I$.
+In particular \phantomsection\label{nt:C6}$C^6$ and
+\phantomsection\label{nt:C8}$C^8$ refer to the orders six
+and eight of \eqref{eq:smoothnorm}.
+
+For \phantomsection\label{nt:p}$1\le p\le\infty$,
+write \phantomsection\label{nt:Lp}$L^p$ for the corresponding
+Lebesgue space and \phantomsection\label{nt:normp}$\|\cdot\|_p$
+for its norm, with respect to $L$ on $M$ and Lebesgue measure
+on the line. Thus \phantomsection\label{nt:Lone}$L^1$ is the
+space of integrable functions and
+\phantomsection\label{nt:Ltwo}$L^2$ is the space of
+square-integrable functions.
+For vector-valued functions we take the pointwise Hilbert norm
+\phantomsection\label{nt:norm}$\|\cdot\|$ before forming the
+Lebesgue norm. The norm
+\phantomsection\label{nt:infty}$\|\cdot\|_\infty$ is the
+essential supremum, equal to the supremum for continuous
+functions here.
+
+Conjugation by an orthogonal matrix preserves the Frobenius
+norm. Differentiating a right translate therefore gives
+\[
+ \|R_kv\|_{C^m}=\|v\|_{C^m}.
+\]
+Let \phantomsection\label{nt:G}$G$ be the infinitesimal generator
+of $R_{g_s}$ and \phantomsection\label{nt:H}$H$ that of $R_{h_b}$.
+Both defining matrices have Frobenius norm at most one.
+We use the same letters for the skew-adjoint generators on
+$L^2$.
+
+Throughout, \phantomsection\label{nt:CM}$C_M$ denotes a positive
+constant depending only on the fixed quotient, and
+\phantomsection\label{nt:C}$C$ an absolute positive constant.
+Both may change at each occurrence. The notation
+\phantomsection\label{nt:O}$O_M$ denotes a bound in absolute
+value or norm with constant $C_M$.
+The notation \phantomsection\label{nt:Oabs}$O$ without a
+subscript denotes the corresponding absolute bound.
+
+Let \phantomsection\label{nt:mu}$\mu_1>0$ be the first positive
+Laplace eigenvalue on the surface $M/K$. Fix
+\phantomsection\label{nt:kappa}$\kappa$ by
+\[
+ \kappa=\frac{1-\sqrt{\max(0,1-4\mu_1)}}4.
+\]
+
+\begin{lemma}\label{lem:averages}
+For every centered smooth $v$ and every averaging time
+\phantomsection\label{nt:T}$T\ge1$, the horocycle average decays at the rate
+\phantomsection\label{nt:rate}$T^{-\kappa}$:
+\begin{equation}\label{eq:average}
+ \left\|\frac1T\int_0^T R_{h_b}v\,db\right\|_\infty
+       \le C_M T^{-\kappa}\|v\|_{C^6}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Ravotti \cite[Sections 2.1, 2.3 and 6.2, Theorem 2]{Ravotti}
+gives an expansion for the upper horocycle average.
+The sums of the supremum norms of the coefficient functions are
+bounded by a constant times the Sobolev norm of order six.
+For the complementary series the slowest decay exponent is at
+least $2\kappa$. The principal series has a factor $T^{-1/2}$,
+and the eigenvalue $1/4$ may also give a factor $\log T$.
+The remainder is bounded by a constant times
+$(1+\log T)/T$ times the same Sobolev norm.
+Centering removes the average term.
+
+The Sobolev norm in that theorem is the $L^2$ norm obtained by
+applying the third power of the identity plus a fixed positive
+elliptic operator of order two. Expanding this power in the
+three fixed generators bounds the norm by $C_M\|v\|_{C^6}$.
+Since $0<\kappa\le1/4$,
+\[
+ (1+\log T)T^{-2\kappa}\le C_M T^{-\kappa},
+ \qquad T\ge1.
+\]
+This gives the asserted bound for the upper horocycle.
+
+Conjugation by $W$ takes the upper horocycle to the lower
+horocycle with time reversed. Reversing a segment changes its
+starting point. Taking the supremum over starting points and
+using rotation invariance of \eqref{eq:smoothnorm} gives
+\eqref{eq:average}. Applying the estimate to the real and
+imaginary parts proves the complex-valued assertion.
+\end{proof}
+
+\subsection{The two spectral signs}
+
+On the centered Hilbert space
+\phantomsection\label{nt:calH}$\mathcal H
+=\{v\in L^2(M,L):L(v)=0\}$,
+put \phantomsection\label{nt:U}$U_s=R_{g_s}$ and let
+\phantomsection\label{nt:B}$B=-iH$ be the self-adjoint
+horocycle generator, so that $R_{h_b}=e^{ibB}$.
+
+The kernel of $B$ is zero. Indeed, if a vector
+\phantomsection\label{nt:w}$w\in\mathcal H$ is fixed by all
+$R_{h_b}$, its inner product with a centered smooth $v$ equals
+its inner product with every average of $v$ in
+\eqref{eq:average}. The latter tends to zero.
+Centered smooth functions are dense in $\mathcal H$, so $w=0$.
+
+For \phantomsection\label{nt:sigma}$\sigma\in\{-1,1\}$ define
+\phantomsection\label{nt:P}$P_\sigma=\mathbf1_{\{\sigma B>0\}}$,
+where \phantomsection\label{nt:indicator}$\mathbf1$ denotes
+an indicator or its spectral projection.
+In particular \phantomsection\label{nt:Pplus}$P_+=P_1$ and
+\phantomsection\label{nt:Pminus}$P_-=P_{-1}$ satisfy
+$P_++P_-=I$.
+We use a superscript \phantomsection\label{nt:adjoint}$*$ for
+the Hilbert space adjoint.
+
+\leavevmode\phantomsection\label{nt:horomap}%
+Write $h$ for the map $b\mapsto h_b$. \leavevmode\phantomsection\label{nt:contract}%
+The group identity $g_sh_bg_{-s}=h_{e^{-s}b}$ implies
+\[
+ U_sBU_s^*=e^{-s}B .
+\]
+Both sign projections therefore commute with $U_s$.
+On each sign space define
+\phantomsection\label{nt:X}$X=\log|B|$ by spectral calculus.
+Then
+\begin{equation}\label{eq:covariance}
+ U_sXU_s^*=X-sI.
+\end{equation}
+
+\begin{lemma}\label{lem:coordinates}
+For each $\sigma$ there is a Hilbert space
+\phantomsection\label{nt:calE}$\mathcal E_\sigma$ and a unitary
+identification of $P_\sigma\mathcal H$ with
+$L^2(\mathbb R,dr;\mathcal E_\sigma)$.
+Writing \phantomsection\label{nt:r}$r$ for the real coordinate
+and \phantomsection\label{nt:genericF}$F$ for a vector in this
+space, \leavevmode\phantomsection\label{nt:multi}%
+the horocycle character is $e^{ib\sigma e^r}$, where \leavevmode\phantomsection\label{nt:er}%
+$e^r$ is the absolute frequency, and the actions are
+\begin{equation}\label{eq:coordinates}
+ U_sF(r)=F(r-s),\qquad
+ R_{h_b}F(r)=e^{ib\sigma e^r}F(r).
+\end{equation}
+In these coordinates $X$ is multiplication by $r$.
+\end{lemma}
+
+\begin{proof}
+Work on one sign space. Let
+\phantomsection\label{nt:tests}$C_c^\infty(\mathbb R)$
+denote the compactly supported smooth scalar functions.
+For \phantomsection\label{nt:phi}$\phi\in C_c^\infty(\mathbb R)$
+and \phantomsection\label{nt:psi}$\psi\in C_c^\infty(\mathbb R)$
+define \phantomsection\label{nt:matrixunit}$Q_{\phi,\psi}$ by
+\[
+ Q_{\phi,\psi}=\int_{\mathbb R}
+                  \phi(X)U_s\overline\psi(X)\,ds .
+\]
+By \eqref{eq:covariance} the integrand equals
+$\phi(X)\overline\psi(X-sI)U_s$.
+It vanishes outside the compact difference of the two supports.
+It is strongly continuous and uniformly bounded, so the integral
+exists in the strong sense.
+
+For two further test functions
+\phantomsection\label{nt:eta}$\eta\in C_c^\infty(\mathbb R)$
+and \phantomsection\label{nt:zeta}$\zeta\in C_c^\infty(\mathbb R)$,
+we claim
+\[
+ Q_{\phi,\psi}^*=Q_{\psi,\phi},\qquad
+ Q_{\phi,\psi}Q_{\eta,\zeta}
+      =\langle\eta,\psi\rangle Q_{\phi,\zeta}.
+\]
+The adjoint identity follows by replacing $s$ with $-s$.
+
+For the product, let \phantomsection\label{nt:t}$t$ be the
+second translation parameter and set
+\phantomsection\label{nt:u}$u=s+t$.
+Before this change of variables, the product integrand is
+uniformly bounded and supported in a compact rectangle in
+$(s,t)$, since each factor separately has compact parameter
+support. After application to any vector it is therefore
+absolutely integrable in norm. Fubini's theorem and the change
+of variables are justified for this localized product.
+Covariance gives its integrand in the form
+\[
+ \phi(X)(\overline\psi\eta)(X-sI)U_u\overline\zeta(X).
+\]
+
+The unlocalized middle integral has the strong improper value
+\[
+ \int_{\mathbb R}(\overline\psi\eta)(X-sI)\,ds
+       =\langle\eta,\psi\rangle I .
+\]
+Indeed, for \phantomsection\label{nt:Acut}$A>0$ the scalar
+multiplier
+\[
+ \int_{-A}^A(\overline\psi\eta)(r-s)\,ds
+\]
+is bounded uniformly in $A,r$ by $\|\overline\psi\eta\|_1$
+and converges at every $r$ to $\langle\eta,\psi\rangle$.
+Spectral dominated convergence applied to the squared norm of
+the difference on each vector proves strong convergence.
+Multiplication by the outside factors preserves this limit.
+For each $u$ the localized integrand already vanishes outside
+a fixed bounded interval of $s$. Integration in $u$ now yields
+the claimed product identity.
+
+The ranges of the operators $Q_{\phi,\psi}$ span a dense
+subspace. Suppose $w$ is orthogonal to all these ranges.
+The adjoint identity gives $Q_{\phi,\psi}w=0$ for every pair
+of test functions. For a real modulation frequency
+\phantomsection\label{nt:omega}$\omega$, multiplying both test
+functions by $e^{i\omega r}$ inserts the factor $e^{i\omega s}$
+in the defining integral. Pairing with an arbitrary vector
+and using Fourier uniqueness for continuous compactly supported
+scalar functions gives
+\[
+ \phi(X)U_s\overline\psi(X)w=0
+\]
+for every $s$. Taking $s=0$ and exhausting the line by cutoffs
+equal to one on increasing compact intervals gives $w=0$.
+
+Fix $\psi$ of $L^2$ norm one. The product and adjoint identities
+show that $Q_{\psi,\psi}$ is an orthogonal projection.
+Let $\mathcal E_\sigma$ be its range.
+The map on elementary tensors
+\[
+ \phi\otimes w\longmapsto Q_{\phi,\psi}w,
+             \qquad w\in\mathcal E_\sigma,
+\]
+where \phantomsection\label{nt:tensor}$\phi\otimes w$ denotes
+the function $r\mapsto\phi(r)w$, is isometric.
+Indeed, its inner products are the products of the scalar
+$L^2$ inner products and the inner products in
+$\mathcal E_\sigma$, by the two identities above.
+\leavevmode\phantomsection\label{nt:phieta}%
+To prove surjectivity, consider $Q_{\phi,\eta}$. \leavevmode\phantomsection\label{nt:psieta}%
+The range of the isometry after completion contains every range of
+$Q_{\phi,\eta}$, since
+$Q_{\phi,\eta}=Q_{\phi,\psi}Q_{\psi,\eta}$ and
+$Q_{\psi,\eta}$ has range in $\mathcal E_\sigma$.
+The density already proved makes the map onto.
+
+A bounded smooth function of $X$ multiplies the first test
+function by that same function. This identifies the bounded
+spectral multipliers, hence $X$, with multiplication in the
+coordinate $r$. Moreover,
+\[
+ U_sQ_{\phi,\psi}=Q_{\phi(\,\cdot-s),\psi}.
+\]
+This proves the translation formula. On the given sign space
+$B=\sigma e^X$, which gives the horocycle formula.
+\end{proof}
+
+\subsection{Regularity and pointwise densities}
+
+For a centered smooth $v$ write
+\phantomsection\label{nt:F}$F_{\sigma,v}$ for the coordinate
+image of $P_\sigma v$ in Lemma~\ref{lem:coordinates}.
+A superscript \phantomsection\label{nt:derivative}$(j)$ denotes
+the derivative of order $j$ in the real coordinate.
+A prime denotes the first derivative.
+
+\begin{lemma}\label{lem:regularity}
+Every $F_{\sigma,v}$ has a smooth representative on the line.
+All its derivatives belong to $L^1$ and $L^2$ and tend to zero
+at both ends. More precisely, the coordinate derivative
+\phantomsection\label{nt:ford}$F_{\sigma,v}^{(j)}$ is bounded through the power \phantomsection\label{nt:Gord}$G^j$ of the
+generator and the \phantomsection\label{nt:Cord}$C^{j+6}$ norm of $v$:
+\begin{align}
+ \|F_{\sigma,v}^{(j)}\|_2
+      &\le\|G^jv\|_2, \label{eq:l2}\\
+ \|F_{\sigma,v}^{(j)}\|_1
+      &\le C_M\|v\|_{C^{j+6}}, \label{eq:l1}\\
+ \|F_{\sigma,v}^{(j)}\|_\infty
+      &\le C\bigl(\|G^jv\|_2+\|G^{j+1}v\|_2\bigr).
+                                                  \label{eq:linf}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The projection $P_\sigma$ commutes with $U_s$, so it preserves
+the domain of every power of its generator and commutes with
+that power there. Differentiation of the first identity of
+\eqref{eq:coordinates} gives the weak derivative identity
+\[
+ F_{\sigma,v}^{(j)}=(-1)^jF_{\sigma,G^jv}.
+\]
+This proves \eqref{eq:l2}.
+
+A Hilbert-valued function on a bounded interval whose weak
+derivative belongs to $L^2$ has an absolutely continuous
+representative, obtained by integrating that derivative.
+On an interval of length one, choose a point at which its norm
+is at most its $L^2$ norm on that interval. Integration from
+this point and Cauchy--Schwarz bound the supremum by the sum
+of the $L^2$ norms of the function and its derivative there.
+Applying this argument at every derivative order gives smooth
+representatives and \eqref{eq:linf}. The same local bound
+tends to zero on intervals escaping to either end of the line.
+
+It remains to prove \eqref{eq:l1}.
+For \phantomsection\label{nt:tail}$R\ge0$, take \phantomsection\label{nt:eR}$T=e^R$
+in \eqref{eq:average}. The average has spectral multiplier
+\phantomsection\label{nt:multiplier}$m_T$ given by
+\[
+ m_T(\xi)=\int_0^1e^{iTb\xi}\,db
+   =\frac{e^{iT\xi}-1}{iT\xi}\quad(\xi\ne0),
+ \qquad m_T(0)=1 .
+\]
+On \phantomsection\label{nt:eminusR}$|\xi|\le e^{-R}$ its modulus is at least
+$2\sin(1/2)$, since $\sin u/u$ decreases on $[0,1/2]$.
+As $L$ is a probability, the $L^2$ norm of the average is
+bounded by its supremum norm. The spectral theorem therefore
+gives, for every centered smooth $w$,
+\begin{equation}\label{eq:negative}
+ \|\mathbf1_{\{|B|\le e^{-R}\}}w\|_2
+       \le C_M e^{-\kappa R}\|w\|_{C^6}.
+\end{equation}
+At the other end the spectral second moment gives
+\begin{equation}\label{eq:positive}
+ \|\mathbf1_{\{|B|\ge e^R\}}w\|_2
+       \le e^{-R}\|Hw\|_2.
+\end{equation}
+
+Apply both estimates to $w=G^jv$.
+Invariance of $L$ ensures that $w$ is centered.
+These estimates precede the restriction to either spectral
+sign, which can only decrease the norms on the left.
+The resulting $L^2$ norms of $F_{\sigma,v}^{(j)}$ on
+$r\le-R$ and $r\ge R$ decay exponentially in $R$, with
+bounds controlled by $\|v\|_{C^{j+6}}$.
+On a unit interval the $L^1$ norm is bounded by the $L^2$ norm.
+Summing over the unit intervals on both half-lines proves
+\eqref{eq:l1}.
+
+The argument requires no assertion that $P_\sigma v$ is a
+smooth function on $M$.
+\end{proof}
+
+We use the angular Fourier transform
+\phantomsection\label{nt:Fourier}$\widehat a$ defined by
+\[
+ \widehat a(\xi)=\int_{\mathbb R}e^{-i\xi r}a(r)\,dr .
+\]
+The frequency in the resulting formula for geodesic flow
+is $-E$.
+
+\begin{proposition}\label{prop:densities}
+For every centered smooth $v$ the integral in \eqref{eq:density}
+converges absolutely and
+\begin{equation}\label{eq:fourier}
+ d_G(v;E)=\frac1{2\pi}\sum_{\sigma=\pm1}
+    \left\|\int_{\mathbb R}e^{iEr}F_{\sigma,v}(r)\,dr
+    \right\|_{\mathcal E_\sigma}^{\,2}.
+\end{equation}
+For $\xi\ne0$ the density in \eqref{eq:horoconvention} is
+\begin{equation}\label{eq:rho}
+ \rho_k(\xi)=\frac1{|\xi|}
+   \left\|F_{\operatorname{sgn}\xi,v_k}(\log|\xi|)\right\|^2 ,
+\end{equation}
+where \phantomsection\label{nt:sgn}$\operatorname{sgn}\xi$
+is the sign of a nonzero real number.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:coordinates} the geodesic correlation is the
+sum over the two signs of
+\[
+ \int_{\mathbb R}
+   \langle F_{\sigma,v}(r-s),F_{\sigma,v}(r)\rangle\,dr .
+\]
+The integral over $r,s$ of the absolute value of the integrand
+is at most $\|F_{\sigma,v}\|_1^2$, which is finite by
+Lemma~\ref{lem:regularity}.
+Fubini's theorem and the substitution $u=r-s$ give
+\eqref{eq:fourier}. In fact the scalar factor becomes
+$e^{iEu}e^{-iEr}$, precisely the two factors in the squared
+norm for an inner product linear in the first argument.
+Plancherel's theorem and the translation formula identify
+this continuous function as the density of the spectral
+measure of $-iG$.
+
+\leavevmode\phantomsection\label{nt:Fk}%
+For the horocycle flow the second identity of
+\eqref{eq:coordinates} gives
+\[
+ \langle R_{h_b}v_k,v_k\rangle
+   =\sum_{\sigma=\pm1}\int_{\mathbb R}
+       e^{ib\sigma e^r}\|F_{\sigma,v_k}(r)\|^2\,dr .
+\]
+On each sign put $\xi=\sigma e^r$. The absolute Jacobian
+is $|\xi|$, giving \eqref{eq:rho}.
+The representative is continuous away from zero by
+Lemma~\ref{lem:regularity}. There is no atom at zero because
+the kernel of $B$ is zero.
+\end{proof}
+
+Repeated integration by parts in \eqref{eq:fourier} is justified
+by Lemma~\ref{lem:regularity}. Thus for every fixed centered
+smooth $v$ the density decreases faster than every inverse power
+of $|E|$.
+
+\section{An oscillatory integral estimate}\label{sec:phase}
+
+Let \phantomsection\label{nt:Hilbert}$\mathcal V$ be a complex
+Hilbert space. \leavevmode\phantomsection\label{nt:ader}%
+We write $a^{(j)}$ for the derivative of order $j$. For a smooth amplitude
+\phantomsection\label{nt:a}$a:\mathbb R\to\mathcal V$ define
+\phantomsection\label{nt:D}$D(a)$ by
+\begin{equation}\label{eq:amplitude}
+ D(a)=\sum_{j=0}^2\|a^{(j)}\|_1+
+      \sum_{j=0}^4\|a^{(j)}\|_2 .
+\end{equation}
+This quantity is invariant under translations of the argument.
+
+\begin{lemma}\label{lem:phase}
+Suppose $D(a)<\infty$. Let
+\phantomsection\label{nt:Lambda}$\Lambda\ge1$ and
+\phantomsection\label{nt:epsilon}$\epsilon\in\{-1,1\}$.
+Then the integral with a stationary point has an error of order
+\phantomsection\label{nt:matched}$\Lambda^{-3/2}$, and the other integral is of order \phantomsection\label{nt:unmatched}$\Lambda^{-2}$:
+\begin{align}
+ \int_{\mathbb R}e^{i\epsilon\Lambda(r-e^r)}a(r)\,dr
+  &=
+   \left(\frac{2\pi}{\Lambda}\right)^{1/2}
+   e^{-i\epsilon(\Lambda+\pi/4)}a(0)
+   +O\bigl(D(a)\Lambda^{-3/2}\bigr),\label{eq:matched}\\
+ \left\|\int_{\mathbb R}e^{i\epsilon\Lambda(r+e^r)}a(r)\,dr
+       \right\|
+  &\le CD(a)\Lambda^{-2}.\label{eq:unmatched}
+\end{align}
+The error in \eqref{eq:matched} is in the norm of $\mathcal V$,
+and the constants are independent of that Hilbert space.
+\end{lemma}
+
+\begin{proof}
+For a real phase \phantomsection\label{nt:phase}$\Phi$ whose
+derivative \phantomsection\label{nt:firstder}$\Phi'$ does not vanish, two integrations by parts against
+$e^{i\epsilon\Lambda\Phi}$ give, up to a scalar of modulus
+$\Lambda^{-2}$, the amplitude
+\[
+ \left(\frac1{\Phi'}
+           \left(\frac a{\Phi'}\right)'\right)' .
+\]
+If $1/\Phi'$ and its first two derivatives are bounded, expansion
+of this derivative bounds its $L^1$ norm by a constant times
+$\sum_{j=0}^2\|a^{(j)}\|_1$.
+The boundary terms vanish because $a$, $a'$ and $a''$
+belong to $L^2$, so the local inequality used in
+Lemma~\ref{lem:regularity} gives decay at infinity.
+
+For the phase $r+e^r$, the reciprocal derivative $(1+e^r)^{-1}$
+and its first two derivatives are bounded. This proves
+\eqref{eq:unmatched}.
+
+For the phase $r-e^r$, fix a smooth cutoff
+\phantomsection\label{nt:chi}$\chi$ supported in a sufficiently
+small fixed interval about zero and equal to one on a smaller
+interval. On the support of $1-\chi$ the reciprocal derivative
+and its first two derivatives are bounded.
+The argument above, applied on the two sides of zero to
+$(1-\chi)a$, gives a bound $CD(a)\Lambda^{-2}$.
+
+On the remaining interval introduce the coordinate
+\phantomsection\label{nt:z}$z$ by
+\[
+ z=\operatorname{sgn}(r)\sqrt{2(e^r-r-1)}
+       \quad(r\ne0),\qquad z(0)=0.
+\]
+Since $2(e^r-r-1)/r^2$ extends smoothly to the value one at
+zero, this is a smooth change of coordinate with derivative one
+there. Let \phantomsection\label{nt:inverse}$r(z)$ be its local
+inverse. Put
+\phantomsection\label{nt:q}$q(z)=\chi(r(z))a(r(z))r'(z)$
+on the coordinate interval and extend by zero.
+\leavevmode\phantomsection\label{nt:scalarphase}%
+The factor $e^{-i\epsilon\Lambda}$ is independent of $z$. \leavevmode\phantomsection\label{nt:gaussphase}%
+Then $q(0)=a(0)$ and the remaining integral equals
+\[
+ e^{-i\epsilon\Lambda}
+ \int_{\mathbb R}e^{-i\epsilon\Lambda z^2/2}q(z)\,dz .
+\]
+The coordinate maps and the required derivatives are bounded
+on the fixed support. The chain rule, change of variables and
+Cauchy--Schwarz give
+\begin{equation}\label{eq:qbound}
+ \sum_{j=0}^4\|q^{(j)}\|_1
+     \le C\sum_{j=0}^4\|a^{(j)}\|_2.
+\end{equation}
+For the Fourier transform \phantomsection\label{nt:qhat}$\widehat q$
+we consequently have
+\[
+ \|\widehat q(\xi)\|\le CD(a)\min(1,|\xi|^{-4})
+       \quad(\xi\ne0),
+ \qquad
+ \int_{\mathbb R}(1+\xi^2)\|\widehat q(\xi)\|\,d\xi
+       \le CD(a).
+\]
+The first bound follows from direct integration and four
+integrations by parts. Splitting at $|\xi|=1$ proves the second.
+
+\leavevmode\phantomsection\label{nt:xisquared}%
+The second bound controls the weight $\xi^2$ in the phase error. \leavevmode\phantomsection\label{nt:gaussfreq}%
+Fourier inversion and the Gaussian integral give
+\begin{align*}
+ &\int_{\mathbb R}e^{-i\epsilon\Lambda z^2/2}q(z)\,dz\\
+ &\qquad=
+ \left(\frac{2\pi}{\Lambda}\right)^{1/2}
+ e^{-i\epsilon\pi/4}
+ \frac1{2\pi}\int_{\mathbb R}
+      e^{i\epsilon\xi^2/(2\Lambda)}\widehat q(\xi)\,d\xi .
+\end{align*}
+To justify the identity, first replace $i\epsilon\Lambda$
+in the quadratic exponential by $\delta+i\epsilon\Lambda$,
+where \phantomsection\label{nt:delta}$\delta>0$.
+The damping and integrability of $\widehat q$ justify Fubini
+after inserting Fourier inversion. The scalar Gaussian integral
+is
+\[
+ \left(\frac{2\pi}{\delta+i\epsilon\Lambda}\right)^{1/2}
+ \exp\left(-\frac{\xi^2}{2(\delta+i\epsilon\Lambda)}\right),
+\]
+with the square root continued from the positive real axis.
+Its modulus is bounded by $(2\pi/\Lambda)^{1/2}$.
+Dominated convergence as $\delta$ decreases to zero proves
+the formula. The integrals after damping converge absolutely
+in the Hilbert norm.
+
+The inequality $|e^{it}-1|\le |t|$ and the weighted bound on
+$\widehat q$ show that replacing the multiplier
+$e^{i\epsilon\xi^2/(2\Lambda)}$ by one costs at most
+$CD(a)/\Lambda$ inside the prefactor.
+The remaining Fourier integral divided by $2\pi$ is $q(0)$.
+Multiplying by $e^{-i\epsilon\Lambda}$ and adding the estimate
+away from zero proves \eqref{eq:matched}.
+\end{proof}
+
+The derivative count in \eqref{eq:qbound} is useful here.
+Four derivatives are required only on a bounded interval,
+where their $L^2$ norms suffice. On the entire line we need
+$L^1$ estimates only through order two.
+
+\section{Proof of the theorem}\label{sec:proof}
+
+\subsection{Reduction to one real parameter}
+
+\leavevmode\phantomsection\label{nt:gc}%
+We use $g_c$ for the diagonal factor. Every frame $x\in\mathcal G$ has a factorization with diagonal
+parameter \phantomsection\label{nt:c}$c\in\mathbb R$ of the form
+\begin{equation}\label{eq:frame}
+ x=g_c h_b k,\qquad b\in\mathbb R,\quad k\in K.
+\end{equation}
+Indeed, multiply a representative on the right by a rotation
+making its first row $(u,0)$ with \phantomsection\label{nt:ufactor}$u>0$. The determinant fixes
+the second diagonal entry as $u^{-1}$. The resulting lower
+triangular matrix is $g_c h_b$ with $c=2\log u$ and $b$ equal
+to $u$ times its lower left entry.
+
+Since $R_{g_c}$ commutes with the geodesic flow and is unitary,
+\[
+ d_G(R_xf;E)=d_G(R_{h_b}v_k;E).
+\]
+On sign $\sigma$ the image of $R_{h_b}v_k$ is
+$e^{ib\sigma e^r}F_{\sigma,v_k}(r)$.
+Define the vector integral
+\phantomsection\label{nt:I}$I_\sigma(E,b,k)$ by
+\begin{equation}\label{eq:I}
+ I_\sigma(E,b,k)
+   =\int_{\mathbb R}e^{i(Er+b\sigma e^r)}
+                        F_{\sigma,v_k}(r)\,dr .
+\end{equation}
+Proposition~\ref{prop:densities} gives
+\begin{equation}\label{eq:sum}
+ 2\pi d_G(R_xf;E)=\sum_{\sigma=\pm1}\|I_\sigma(E,b,k)\|^2 .
+\end{equation}
+
+Put \phantomsection\label{nt:N}$N=\|f\|_{C^8}$.
+Lemma~\ref{lem:regularity} and rotation invariance of
+\eqref{eq:smoothnorm} give
+\begin{equation}\label{eq:uniform}
+ \sup_{\substack{k\in K\\\sigma=\pm1}}
+ \bigl(D(F_{\sigma,v_k})+\|F_{\sigma,v_k}\|_\infty\bigr)
+       \le C_M N .
+\end{equation}
+The $L^1$ bounds used here have $j+6\le8$.
+For the $L^2$ bounds we use \eqref{eq:l2} with $j\le4$.
+
+\begin{proposition}\label{prop:comparison}
+\leavevmode\phantomsection\label{nt:Nsq}%
+For $|E|\ge1$, $k\in K$ and $b\ne0$,
+\begin{equation}\label{eq:comparison}
+ d_G(R_{h_b}v_k;E)
+    =\frac1{|b|}\rho_k(-E/b)
+       +O_M\left(\frac{N^2}{|E|^2}\right).
+\end{equation}
+The error is uniform in $b$ and $k$.
+For $b=0$ the same estimate holds with zero in place of
+the first term.
+\end{proposition}
+
+\begin{proof}
+Set $\Lambda=|E|$ and $\epsilon=\operatorname{sgn}E$.
+For $b=0$, two integrations by parts in \eqref{eq:I}, using
+\eqref{eq:uniform}, give
+\[
+ \|I_\sigma(E,0,k)\|\le C_M N\Lambda^{-2}.
+\]
+Squaring and using \eqref{eq:sum} proves the assertion in
+this case.
+
+Suppose $b\ne0$. Define the stationary point
+\phantomsection\label{nt:rstar}$r_*=\log(\Lambda/|b|)$
+and the corresponding spectral sign
+\phantomsection\label{nt:sigmastar}$\sigma_*=
+-\epsilon\operatorname{sgn}b$.
+\leavevmode\phantomsection\label{nt:eu}%
+To isolate the exponential $e^u$, \leavevmode\phantomsection\label{nt:Fstar}%
+substitute in \eqref{eq:I} $r=r_*+u$.
+The phase on sign $\sigma_*$ becomes
+\[
+ Er_*+\epsilon\Lambda(u-e^u).
+\]
+On the other sign it is
+$Er_*+\epsilon\Lambda(u+e^u)$.
+Apply Lemma~\ref{lem:phase} to the translated amplitudes.
+Their $D$ norms are unchanged under translation, so
+\begin{align*}
+ I_{\sigma_*}(E,b,k)
+  &=
+   \left(\frac{2\pi}{\Lambda}\right)^{1/2}
+   e^{iEr_*-i\epsilon(\Lambda+\pi/4)}
+        F_{\sigma_*,v_k}(r_*)\\
+  &\qquad{}+O_M(N\Lambda^{-3/2}),\\
+ \|I_{-\sigma_*}(E,b,k)\|
+  &\le C_M N\Lambda^{-2}.
+\end{align*}
+The leading vector has norm at most $C_M N\Lambda^{-1/2}$
+by \eqref{eq:uniform}. Its inner product with the error is
+therefore $O_M(N^2\Lambda^{-2})$.
+The squared error is $O_M(N^2\Lambda^{-3})$, and the opposite
+sign contributes $O_M(N^2\Lambda^{-4})$.
+After division by $2\pi$ in \eqref{eq:sum} we obtain
+\begin{equation}\label{eq:pointwise}
+ d_G(R_{h_b}v_k;E)
+   =\frac1\Lambda\|F_{\sigma_*,v_k}(r_*)\|^2
+      +O_M(N^2\Lambda^{-2}).
+\end{equation}
+Since $-E/b=\sigma_*e^{r_*}$, formula \eqref{eq:rho}
+identifies the first term with $|b|^{-1}\rho_k(-E/b)$.
+\end{proof}
+
+\subsection{The supremum and its coefficient}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By \eqref{eq:rho},
+\begin{equation}\label{eq:sup}
+ \mathcal A(f)
+    =\sup_{\substack{k\in K,\ \sigma=\pm1\\r\in\mathbb R}}
+                    \|F_{\sigma,v_k}(r)\|^2 .
+\end{equation}
+It follows from \eqref{eq:uniform} that
+$\mathcal A(f)\le C_M N^2$.
+If $f\ne0$, unitarity of the coordinate identifications and
+$P_++P_-=I$ show that at least one of the two coordinate images
+of $f$ is nonzero in $L^2$.
+Its continuous representative is nonzero at some point.
+Taking the identity rotation in \eqref{eq:sup} proves
+$\mathcal A(f)>0$.
+
+The supremum in \eqref{eq:sup} is attained. By \eqref{eq:linf} with $j=0$, the map
+$k\mapsto F_{\sigma,v_k}$ is continuous from $K$ to the bounded continuous
+functions with the supremum norm, since $k\mapsto R_kf$ is
+continuous in every norm \eqref{eq:smoothnorm}. Each $F_{\sigma,v_k}$ tends to
+zero at both ends of the line. As $K$ is compact, this holds uniformly in $k$,
+so the supremum may be taken over a compact set of $(k,r)$, on which the
+norm of $F_{\sigma,v_k}(r)$ is continuous.
+
+For fixed $E\ne0$ the map $b\mapsto-E/b$ is a bijection of
+the nonzero real numbers. Consequently
+\[
+ \sup_{\substack{k\in K\\b\ne0}}
+     \frac1{|b|}\rho_k(-E/b)
+       =\frac{\mathcal A(f)}{|E|}.
+\]
+The comparison term for $b=0$ is zero and does not increase
+this supremum.
+The difference between the suprema of two bounded real
+functions on the same set is bounded in absolute value by
+the supremum of their absolute difference.
+Apply this inequality to Proposition~\ref{prop:comparison}
+and use \eqref{eq:frame}. This proves \eqref{eq:main}.
+\end{proof}
+
+\begin{corollary}\label{cor:sharp}
+For every nonzero centered smooth $f$ there are a sign
+\phantomsection\label{nt:sigma0}$\sigma_0\in\{-1,1\}$ and a
+point \phantomsection\label{nt:r0}$r_0\in\mathbb R$
+with \phantomsection\label{nt:Fzero}$\|F_{\sigma_0,f}(r_0)\|>0$ such that, for both choices
+of $\epsilon$ and every $\Lambda\ge1$, the frame
+\phantomsection\label{nt:choice}$x_{\epsilon,\Lambda}$
+given by
+\leavevmode\phantomsection\label{nt:glog}%
+\begin{equation}\label{eq:choice}
+ x_{\epsilon,\Lambda}=h_{-\epsilon\sigma_0}
+                              g_{\log\Lambda-r_0}
+\end{equation}
+satisfies
+\[
+ d_G(R_{x_{\epsilon,\Lambda}}f;\epsilon\Lambda)
+   =\frac{\|F_{\sigma_0,f}(r_0)\|^2}{\Lambda}
+      +O_M\left(\frac{\|f\|_{C^8}^2}{\Lambda^2}\right).
+\]
+\end{corollary}
+
+\begin{proof}
+Choose $\sigma_0,r_0$ with $F_{\sigma_0,f}(r_0)\ne0$
+as in the proof of the theorem.
+The identity $h_b g_c=g_c h_{be^c}$ gives
+\[
+ x_{\epsilon,\Lambda}
+  =g_{\log\Lambda-r_0}
+       h_{-\epsilon\sigma_0\Lambda e^{-r_0}}.
+\]
+The leftmost diagonal has no effect on the density.
+For the remaining horocycle parameter, the stationary sign
+and point in \eqref{eq:pointwise} are precisely
+$\sigma_*=\sigma_0$ and $r_*=r_0$.
+\end{proof}
+
+\begin{remark}
+At negative frequency the horocycle parameter on the left of
+\eqref{eq:choice} is $\sigma_0$. At positive frequency it is
+$-\sigma_0$. The distinction matters for complex functions.
+The holomorphic and antiholomorphic discrete series have
+one-sided Kirillov models
+\cite[Section 2.2.2]{TV}. Conjugating the upper horocycle to
+the reversed lower one interchanges the frequency signs and
+preserves the one-sided property. The frames in
+Corollary~\ref{cor:sharp} allow the same nonzero component to
+give the lower bound in both frequency directions.
+\end{remark}
+
+\section*{Acknowledgments}
+
+This work is part of the Math Brain project \cite{MathBrain,MathBrainPaper}
+and uses the Brain framework \cite{BrainFramework} to organize arguments and
+checks. Claude (Anthropic) and Codex (OpenAI) were used as described in the
+declaration below. The Math Brain research atlas is available at
+\url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Code and data availability}
+
+The proofs use no data and no computation. The source of the paper is available at
+\url{https://github.com/yspennstate/geodesic-densities-changes-of-frame}. The
+research method is documented in the Math Brain repository at
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Funding}
+
+This work was supported by the European Research Council (ERC) under the
+European Union's Horizon Europe research and innovation program (grant
+agreement No.~101041711). It was also supported by Convex Nexus Capital, by
+the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG
+Research Partnership. Computational resources were provided in part by
+Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role
+at Convex Nexus Capital. Convex Nexus Capital is included in the funding
+declaration.
+
+\section*{\large Declaration of generative AI use}
+
+The results build on the horocycle estimates of Flaminio and
+Forni~\cite{FF} and Ravotti~\cite{Ravotti} and on the stationary point
+construction of Michel and Venkatesh~\cite{MV} and Wu~\cite{Wu}.
+OpenAI Codex agents using GPT-6.3 Astra found and proved the main
+theorem, compared it with the cited literature, and wrote the text and the table of
+notation. Claude Opus 5.6 (Anthropic) checked the group
+relations, the phase calculation and the normalization of the leading term,
+proved that the supremum defining the coefficient is attained, and revised the
+end matter. No computation and no formal proof assistant was used.
+The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+
+\bibitem{FF}
+L.~Flaminio and G.~Forni,
+\emph{Invariant distributions and time averages for horocycle
+flows},
+Duke Math. J. \textbf{119} (2003), no.~3, 465--526.
+\href{https://doi.org/10.1215/S0012-7094-03-11932-8}
+{doi:10.1215/S0012-7094-03-11932-8}.
+
+\bibitem{MV}
+P.~Michel and A.~Venkatesh,
+\emph{The subconvexity problem for $\mathrm{GL}_2$},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{111} (2010),
+171--271.
+\href{https://doi.org/10.1007/s10240-010-0025-8}
+{doi:10.1007/s10240-010-0025-8}.
+
+\bibitem{Ravotti}
+D.~Ravotti,
+\emph{Asymptotics and limit theorems for horocycle ergodic
+integrals \`a la Ratner}, with an appendix by E.~Corso,
+J. \'Ec. polytech. Math. \textbf{10} (2023), 305--334.
+\href{https://doi.org/10.5802/jep.219}{doi:10.5802/jep.219}.
+
+\bibitem{MathBrain}
+Y.~Shmalo,
+\emph{Math research brain},
+public description of the research method,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain: Shared, Auditable Memory for Multi-Agent
+Mathematical Research}, 2026.
+\href{https://doi.org/10.5281/zenodo.24156239}
+{doi:10.5281/zenodo.24156239}.
+Paper and source at
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework},
+public description of the method,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{TV}
+J.~Tanis and P.~Vishe,
+\emph{Uniform bounds for period integrals and sparse
+equidistribution},
+Int. Math. Res. Not. IMRN \textbf{2015} (2015),
+no.~24, 13728--13756.
+\href{https://doi.org/10.1093/imrn/rnv115}
+{doi:10.1093/imrn/rnv115}.
+\href{https://www.maths.dur.ac.uk/users/pankaj.vishe/Period-main.pdf}
+{Author's text}.
+
+\bibitem{Wu}
+H.~Wu,
+\emph{Explicit Burgess-like subconvex bounds for
+$\mathrm{GL}_2\times\mathrm{GL}_1$},
+Forum Math. \textbf{32} (2020), no.~5, 1211--1251.
+\href{https://doi.org/10.1515/forum-2019-0074}
+{doi:10.1515/forum-2019-0074}.
+The lemma numbers cited here refer to
+\href{https://arxiv.org/abs/1712.04365v2}
+{arXiv:1712.04365v2}, December 6, 2018.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+
+{\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}%
+>{\raggedright\arraybackslash}p{0.43\textwidth}%
+>{\raggedright\arraybackslash}p{0.135\textwidth}%
+>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+$\mathbb R$ & Real numbers
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:real]{page~\pageref*{nt:real}}\\[4pt]
+$\mathbb C$ & Complex numbers
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:complex]{page~\pageref*{nt:complex}}\\[4pt]
+$\mathrm{PSL}_2(\mathbb R)$ & Real determinant-one matrices modulo scalar matrices
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:PSL]{page~\pageref*{nt:PSL}}\\[4pt]
+$\mathcal G$ & Acting group $\mathrm{PSL}_2(\mathbb R)$
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:group]{page~\pageref*{nt:group}}\\[4pt]
+$\Gamma$ & Torsion-free cocompact lattice
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:Gamma]{page~\pageref*{nt:Gamma}}\\[4pt]
+$M$ & Unit tangent bundle $\Gamma\backslash\mathcal G$
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:M]{page~\pageref*{nt:M}}\\[4pt]
+$L$ & Liouville probability and integration against it
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:L]{page~\pageref*{nt:L}}\\[4pt]
+$x$ & Frame in the acting group
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:frame]{page~\pageref*{nt:frame}}\\[4pt]
+$y$ & Point of the quotient
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:y]{page~\pageref*{nt:y}}\\[4pt]
+$R_x$ & Right translation by the frame $x$
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:R]{page~\pageref*{nt:R}}\\[4pt]
+$v$ & Function or vector under consideration
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:vector]{page~\pageref*{nt:vector}}\\[4pt]
+$\langle\cdot,\cdot\rangle$ & Inner product, linear in the first argument
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:inner]{page~\pageref*{nt:inner}}\\[4pt]
+$\overline v$ & Complex conjugate
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:bar]{page~\pageref*{nt:bar}}\\[4pt]
+$s$ & Geodesic time or translation parameter
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:s]{page~\pageref*{nt:s}}\\[4pt]
+$g_s$ & Diagonal group element at time $s$
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:g]{page~\pageref*{nt:g}}\\[4pt]
+$b$ & Lower horocycle translation parameter
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:b]{page~\pageref*{nt:b}}\\[4pt]
+$h_b$ & Lower unipotent group element at time $b$
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:h]{page~\pageref*{nt:h}}\\[4pt]
+$R_{g_s}$ & Geodesic action on functions
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:Rg]{page~\pageref*{nt:Rg}}\\[4pt]
+$R_{h_b}$ & Lower horocycle action on functions
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:Rh]{page~\pageref*{nt:Rh}}\\[4pt]
+$\mathrm{PSO}(2)$ & Rotation group modulo scalar matrices
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:PSO]{page~\pageref*{nt:PSO}}\\[4pt]
+$K$ & Compact rotation subgroup
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:K]{page~\pageref*{nt:K}}\\[4pt]
+$i$ & Imaginary unit
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:i]{page~\pageref*{nt:i}}\\[4pt]
+$\pi$ & Circular constant
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:pi]{page~\pageref*{nt:pi}}\\[4pt]
+$e$ & Base of the natural logarithm
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:e]{page~\pageref*{nt:e}}\\[4pt]
+$\log$ & Natural logarithm
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:log]{page~\pageref*{nt:log}}\\[4pt]
+$\exp$ & Scalar or matrix exponential
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:exp]{page~\pageref*{nt:exp}}\\[4pt]
+$d$ & Integration differential, with Lebesgue measure on real variables
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:diff]{page~\pageref*{nt:diff}}\\[4pt]
+$f$ & Fixed centered smooth complex function
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:f]{page~\pageref*{nt:f}}\\[4pt]
+$C^\infty$ & Smooth functions of every order
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:smooth]{page~\pageref*{nt:smooth}}\\[4pt]
+$E$ & Geodesic angular frequency
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:E]{page~\pageref*{nt:E}}\\[4pt]
+$d_G(f;E)$ & Geodesic spectral density with factor $1/(2\pi)$
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:d]{page~\pageref*{nt:d}}\\[4pt]
+$k$ & Rotation in $K$
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:k]{page~\pageref*{nt:k}}\\[4pt]
+$R_k$ & Action of a rotation on functions
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:Rk]{page~\pageref*{nt:Rk}}\\[4pt]
+$v_k$ & Rotated function $R_kf$
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:v]{page~\pageref*{nt:v}}\\[4pt]
+$\xi$ & Horocycle or Fourier angular frequency
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:xi]{page~\pageref*{nt:xi}}\\[4pt]
+$\rho_k$ & Horocycle spectral density of $v_k$
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:rho]{page~\pageref*{nt:rho}}\\[4pt]
+$\mathcal A(f)$ & Supremum of $|\xi|\rho_k(\xi)$ over rotations and nonzero frequencies
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:A]{page~\pageref*{nt:A}}\\[4pt]
+$W$ & Rotation conjugating $g_s$ to $g_{-s}$
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:W]{page~\pageref*{nt:W}}\\[4pt]
+$Z$ & Traceless real matrix or its right-action derivative
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Z]{page~\pageref*{nt:Z}}\\[4pt]
+$\|\cdot\|_{\mathrm F}$ & Frobenius matrix norm
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Frob]{page~\pageref*{nt:Frob}}\\[4pt]
+$m$ & Nonnegative order of the smooth norm
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:m]{page~\pageref*{nt:m}}\\[4pt]
+$\|\cdot\|_{C^m}$ & Supremum over derivative words of length at most $m$
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Cm]{page~\pageref*{nt:Cm}}\\[4pt]
+$j$ & Nonnegative derivative order
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:j]{page~\pageref*{nt:j}}\\[4pt]
+$Z_1$ & First matrix in a nonempty derivative word
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Zfirst]{page~\pageref*{nt:Zfirst}}\\[4pt]
+$Z_j$ & Last matrix in a word of length $j$
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Zlast]{page~\pageref*{nt:Zlast}}\\[4pt]
+$I$ & Identity operator or empty derivative word
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:identity]{page~\pageref*{nt:identity}}\\[4pt]
+$C^6$ & Smooth norm order used for horocycle averages
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:C6]{page~\pageref*{nt:C6}}\\[4pt]
+$C^8$ & Smooth norm order used in the main theorem
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:C8]{page~\pageref*{nt:C8}}\\[4pt]
+$p$ & Lebesgue norm exponent
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:p]{page~\pageref*{nt:p}}\\[4pt]
+$L^p$ & Lebesgue space with the specified measure
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Lp]{page~\pageref*{nt:Lp}}\\[4pt]
+$\|\cdot\|_p$ & Scalar or vector-valued Lebesgue norm
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:normp]{page~\pageref*{nt:normp}}\\[4pt]
+$L^1$ & Space of integrable functions
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Lone]{page~\pageref*{nt:Lone}}\\[4pt]
+$L^2$ & Space of square-integrable functions
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Ltwo]{page~\pageref*{nt:Ltwo}}\\[4pt]
+$\|\cdot\|$ & Hilbert space norm
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:norm]{page~\pageref*{nt:norm}}\\[4pt]
+$\|\cdot\|_\infty$ & Essential supremum norm
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:infty]{page~\pageref*{nt:infty}}\\[4pt]
+$G$ & Infinitesimal geodesic generator
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:G]{page~\pageref*{nt:G}}\\[4pt]
+$H$ & Infinitesimal lower horocycle generator
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:H]{page~\pageref*{nt:H}}\\[4pt]
+$C_M$ & Positive constant depending only on the quotient
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:CM]{page~\pageref*{nt:CM}}\\[4pt]
+$C$ & Absolute positive constant
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:C]{page~\pageref*{nt:C}}\\[4pt]
+$O_M$ & Error bounded with a quotient-dependent constant
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:O]{page~\pageref*{nt:O}}\\[4pt]
+$O$ & Error bounded with an absolute constant
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Oabs]{page~\pageref*{nt:Oabs}}\\[4pt]
+$\mu_1$ & First positive Laplace eigenvalue on $M/K$
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:mu]{page~\pageref*{nt:mu}}\\[4pt]
+$\kappa$ & Fixed positive decay exponent
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:kappa]{page~\pageref*{nt:kappa}}\\[4pt]
+$T$ & Horocycle averaging time
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:T]{page~\pageref*{nt:T}}\\[4pt]
+$\mathcal H$ & Centered subspace of $L^2(M,L)$
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:calH]{page~\pageref*{nt:calH}}\\[4pt]
+$U_s$ & Unitary geodesic operator $R_{g_s}$
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:U]{page~\pageref*{nt:U}}\\[4pt]
+$B$ & Self-adjoint generator $-iH$
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:B]{page~\pageref*{nt:B}}\\[4pt]
+$w$ & Auxiliary Hilbert space vector
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:w]{page~\pageref*{nt:w}}\\[4pt]
+$\sigma$ & Horocycle spectral sign
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:sigma]{page~\pageref*{nt:sigma}}\\[4pt]
+$P_\sigma$ & Spectral projection onto $\sigma B>0$
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:P]{page~\pageref*{nt:P}}\\[4pt]
+$\mathbf1$ & Indicator or associated spectral projection
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:indicator]{page~\pageref*{nt:indicator}}\\[4pt]
+$P_+$ & Positive spectral projection
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Pplus]{page~\pageref*{nt:Pplus}}\\[4pt]
+$P_-$ & Negative spectral projection
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Pminus]{page~\pageref*{nt:Pminus}}\\[4pt]
+$*$ (adjoint) & Hilbert space adjoint
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:adjoint]{page~\pageref*{nt:adjoint}}\\[4pt]
+$X$ & Spectral logarithm $\log|B|$
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:X]{page~\pageref*{nt:X}}\\[4pt]
+$\mathcal E_\sigma$ & Multiplicity space on sign $\sigma$
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:calE]{page~\pageref*{nt:calE}}\\[4pt]
+$r$ & Logarithm of absolute horocycle frequency
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:r]{page~\pageref*{nt:r}}\\[4pt]
+$F$ & Generic coordinate vector
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:genericF]{page~\pageref*{nt:genericF}}\\[4pt]
+$C_c^\infty(\mathbb R)$ & Compactly supported smooth scalar functions
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:tests]{page~\pageref*{nt:tests}}\\[4pt]
+$\phi$ & First scalar test function
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:phi]{page~\pageref*{nt:phi}}\\[4pt]
+$\psi$ & Second scalar test function, subsequently normalized
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:psi]{page~\pageref*{nt:psi}}\\[4pt]
+$Q_{\phi,\psi}$ & Operator defining the translation coordinates
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:matrixunit]{page~\pageref*{nt:matrixunit}}\\[4pt]
+$\eta$ & First test function in the second operator
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:eta]{page~\pageref*{nt:eta}}\\[4pt]
+$\zeta$ & Second test function in the second operator
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:zeta]{page~\pageref*{nt:zeta}}\\[4pt]
+$t$ & Auxiliary real translation or phase parameter
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:t]{page~\pageref*{nt:t}}\\[4pt]
+$u$ & Real variable introduced by substitution
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:u]{page~\pageref*{nt:u}}\\[4pt]
+$u$ & Positive first entry of the rotated representative
+& \hyperref[sec:proof]{Section~\ref*{sec:proof}} & \hyperref[nt:ufactor]{page~\pageref*{nt:ufactor}}\\[4pt]
+$A$ & Positive truncation radius for the strong integral
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Acut]{page~\pageref*{nt:Acut}}\\[4pt]
+$\omega$ & Real modulation frequency
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:omega]{page~\pageref*{nt:omega}}\\[4pt]
+$\phi\otimes w$ & Elementary tensor with value $\phi(r)w$
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:tensor]{page~\pageref*{nt:tensor}}\\[4pt]
+$F_{\sigma,v}$ & Coordinate image of $P_\sigma v$
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:F]{page~\pageref*{nt:F}}\\[4pt]
+$^{(j)}$ & Derivative of order $j$ in the real variable
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:derivative]{page~\pageref*{nt:derivative}}\\[4pt]
+$R$ & Nonnegative endpoint of a logarithmic tail
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:tail]{page~\pageref*{nt:tail}}\\[4pt]
+$m_T$ & Multiplier of the normalized horocycle average
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:multiplier]{page~\pageref*{nt:multiplier}}\\[4pt]
+$\widehat a$ & Angular Fourier transform with negative exponential
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Fourier]{page~\pageref*{nt:Fourier}}\\[4pt]
+$\operatorname{sgn}$ & Sign of a nonzero real number
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:sgn]{page~\pageref*{nt:sgn}}\\[4pt]
+$\mathcal V$ & Complex Hilbert space for the integral estimate
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:Hilbert]{page~\pageref*{nt:Hilbert}}\\[4pt]
+$a$ & Smooth Hilbert-valued amplitude
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:a]{page~\pageref*{nt:a}}\\[4pt]
+$D(a)$ & Translation-invariant sum of derivative norms
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:D]{page~\pageref*{nt:D}}\\[4pt]
+$\Lambda$ & Frequency magnitude, at least one
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:Lambda]{page~\pageref*{nt:Lambda}}\\[4pt]
+$\epsilon$ & Sign of the geodesic frequency
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:epsilon]{page~\pageref*{nt:epsilon}}\\[4pt]
+$\Phi$ & Real phase in integration by parts
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:phase]{page~\pageref*{nt:phase}}\\[4pt]
+$\chi$ & Fixed smooth cutoff near zero
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:chi]{page~\pageref*{nt:chi}}\\[4pt]
+$z$ & Local coordinate making the phase quadratic
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:z]{page~\pageref*{nt:z}}\\[4pt]
+$r(z)$ & Local inverse of the quadratic coordinate
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:inverse]{page~\pageref*{nt:inverse}}\\[4pt]
+$q$ & Local amplitude including cutoff and Jacobian
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:q]{page~\pageref*{nt:q}}\\[4pt]
+$\widehat q$ & Fourier transform of the local amplitude
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:qhat]{page~\pageref*{nt:qhat}}\\[4pt]
+$\delta$ & Positive Gaussian damping parameter
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:delta]{page~\pageref*{nt:delta}}\\[4pt]
+$c$ & Real diagonal parameter in the frame factorization
+& \hyperref[sec:proof]{Section~\ref*{sec:proof}} & \hyperref[nt:c]{page~\pageref*{nt:c}}\\[4pt]
+$I_\sigma(E,b,k)$ & Vector Fourier integral on one spectral sign
+& \hyperref[sec:proof]{Section~\ref*{sec:proof}} & \hyperref[nt:I]{page~\pageref*{nt:I}}\\[4pt]
+$N$ & Original smooth norm $\|f\|_{C^8}$
+& \hyperref[sec:proof]{Section~\ref*{sec:proof}} & \hyperref[nt:N]{page~\pageref*{nt:N}}\\[4pt]
+$r_*$ & Stationary point $\log(\Lambda/|b|)$
+& \hyperref[sec:proof]{Section~\ref*{sec:proof}} & \hyperref[nt:rstar]{page~\pageref*{nt:rstar}}\\[4pt]
+$\sigma_*$ & Spectral sign admitting a stationary point
+& \hyperref[sec:proof]{Section~\ref*{sec:proof}} & \hyperref[nt:sigmastar]{page~\pageref*{nt:sigmastar}}\\[4pt]
+$\sigma_0$ & Chosen nonzero spectral component of $f$
+& \hyperref[sec:proof]{Section~\ref*{sec:proof}} & \hyperref[nt:sigma0]{page~\pageref*{nt:sigma0}}\\[4pt]
+$r_0$ & Point where the chosen component is nonzero
+& \hyperref[sec:proof]{Section~\ref*{sec:proof}} & \hyperref[nt:r0]{page~\pageref*{nt:r0}}\\[4pt]
+$x_{\epsilon,\Lambda}$ & Explicit frame giving the sharp lower order
+& \hyperref[sec:proof]{Section~\ref*{sec:proof}} & \hyperref[nt:choice]{page~\pageref*{nt:choice}}\\[4pt]
+$g_{-s}$ & Inverse of the diagonal element $g_s$
+& \hyperref[sec:introduction]{Section~\ref*{sec:introduction}} & \hyperref[nt:back]{page~\pageref*{nt:back}}\\[4pt]
+$h$ & Lower unipotent parametrization
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:horomap]{page~\pageref*{nt:horomap}}\\[4pt]
+$e^{-s}$ & Scale of the conjugated parameter
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:contract]{page~\pageref*{nt:contract}}\\[4pt]
+$T^{-\kappa}$ & Power in the time average bound
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:rate]{page~\pageref*{nt:rate}}\\[4pt]
+$e^{ib\sigma e^r}$ & Horocycle character at logarithmic coordinate $r$
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:multi]{page~\pageref*{nt:multi}}\\[4pt]
+$e^r$ & Absolute horocycle frequency
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:er]{page~\pageref*{nt:er}}\\[4pt]
+$Q_{\phi,\eta}$ & Operator with scalar inputs $\phi$ and $\eta$
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:phieta]{page~\pageref*{nt:phieta}}\\[4pt]
+$Q_{\psi,\eta}$ & Operator with first input the unit vector $\psi$
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:psieta]{page~\pageref*{nt:psieta}}\\[4pt]
+$F_{\sigma,v}^{(j)}$ & Coordinate derivative of order $j$
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:ford]{page~\pageref*{nt:ford}}\\[4pt]
+$G^j$ & Power of the geodesic generator
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Gord]{page~\pageref*{nt:Gord}}\\[4pt]
+$C^{j+6}$ & Smoothness order for the integral norm bound
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Cord]{page~\pageref*{nt:Cord}}\\[4pt]
+$e^R$ & Averaging time for the tail estimate
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:eR]{page~\pageref*{nt:eR}}\\[4pt]
+$e^{-R}$ & Corresponding small frequency cutoff
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:eminusR]{page~\pageref*{nt:eminusR}}\\[4pt]
+$F_{\sigma,v_k}$ & Coordinate image for the rotated vector
+& \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Fk]{page~\pageref*{nt:Fk}}\\[4pt]
+$a^{(j)}$ & Amplitude derivative of order $j$
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:ader]{page~\pageref*{nt:ader}}\\[4pt]
+$\Lambda^{-3/2}$ & Error scale for the stationary sign
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:matched]{page~\pageref*{nt:matched}}\\[4pt]
+$\Lambda^{-2}$ & Bound for the other sign
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:unmatched]{page~\pageref*{nt:unmatched}}\\[4pt]
+$\Phi'$ & Derivative of the phase
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:firstder]{page~\pageref*{nt:firstder}}\\[4pt]
+$e^{-i\epsilon\Lambda}$ & Constant factor at the stationary point
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:scalarphase]{page~\pageref*{nt:scalarphase}}\\[4pt]
+$e^{-i\epsilon\Lambda z^2/2}$ & Quadratic oscillatory factor
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:gaussphase]{page~\pageref*{nt:gaussphase}}\\[4pt]
+$\xi^2$ & Squared Fourier frequency
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:xisquared]{page~\pageref*{nt:xisquared}}\\[4pt]
+$e^{i\epsilon\xi^2/(2\Lambda)}$ & Fourier phase of the quadratic factor
+& \hyperref[sec:phase]{Section~\ref*{sec:phase}} & \hyperref[nt:gaussfreq]{page~\pageref*{nt:gaussfreq}}\\[4pt]
+$g_c$ & Diagonal factor of the frame
+& \hyperref[sec:proof]{Section~\ref*{sec:proof}} & \hyperref[nt:gc]{page~\pageref*{nt:gc}}\\[4pt]
+$N^2$ & Square of the smoothness norm
+& \hyperref[sec:proof]{Section~\ref*{sec:proof}} & \hyperref[nt:Nsq]{page~\pageref*{nt:Nsq}}\\[4pt]
+$e^u$ & Exponential in translated coordinates
+& \hyperref[sec:proof]{Section~\ref*{sec:proof}} & \hyperref[nt:eu]{page~\pageref*{nt:eu}}\\[4pt]
+$F_{\sigma_*,v_k}$ & Rotated coordinate on the stationary sign
+& \hyperref[sec:proof]{Section~\ref*{sec:proof}} & \hyperref[nt:Fstar]{page~\pageref*{nt:Fstar}}\\[4pt]
+$F_{\sigma_0,f}$ & Coordinate chosen for the lower estimate
+& \hyperref[sec:proof]{Section~\ref*{sec:proof}} & \hyperref[nt:Fzero]{page~\pageref*{nt:Fzero}}\\[4pt]
+$g_{\log\Lambda-r_0}$ & Diagonal factor of the explicit frame
+& \hyperref[sec:proof]{Section~\ref*{sec:proof}} & \hyperref[nt:glog]{page~\pageref*{nt:glog}}\\[4pt]
+\bottomrule
+\end{longtable}
+}
+
+\end{document}

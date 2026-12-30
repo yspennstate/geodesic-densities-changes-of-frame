@@ -1,0 +1,760 @@
+{
+  "labels": {
+    "nt:A": [
+      "1",
+      "2",
+      "section*.37"
+    ],
+    "nt:Acut": [
+      "2.2",
+      "5",
+      "section*.93"
+    ],
+    "nt:B": [
+      "2.2",
+      "4",
+      "section*.69"
+    ],
+    "nt:C": [
+      "2.1",
+      "3",
+      "section*.60"
+    ],
+    "nt:C6": [
+      "2.1",
+      "3",
+      "section*.48"
+    ],
+    "nt:C8": [
+      "2.1",
+      "3",
+      "section*.49"
+    ],
+    "nt:CM": [
+      "2.1",
+      "3",
+      "section*.59"
+    ],
+    "nt:Cm": [
+      "2.1",
+      "3",
+      "section*.43"
+    ],
+    "nt:Cord": [
+      "2.3",
+      "6",
+      "section*.102"
+    ],
+    "nt:D": [
+      "3",
+      "7",
+      "section*.113"
+    ],
+    "nt:E": [
+      "1",
+      "1",
+      "section*.30"
+    ],
+    "nt:F": [
+      "2.3",
+      "6",
+      "section*.98"
+    ],
+    "nt:Fk": [
+      "2.3",
+      "7",
+      "section*.109"
+    ],
+    "nt:Fourier": [
+      "2.3",
+      "6",
+      "section*.107"
+    ],
+    "nt:Frob": [
+      "2.1",
+      "3",
+      "section*.41"
+    ],
+    "nt:Fstar": [
+      "4.1",
+      "9",
+      "section*.139"
+    ],
+    "nt:Fzero": [
+      "4.2",
+      "10",
+      "section*.142"
+    ],
+    "nt:G": [
+      "2.1",
+      "3",
+      "section*.57"
+    ],
+    "nt:Gamma": [
+      "1",
+      "1",
+      "section*.5"
+    ],
+    "nt:Gord": [
+      "2.3",
+      "6",
+      "section*.101"
+    ],
+    "nt:H": [
+      "2.1",
+      "3",
+      "section*.58"
+    ],
+    "nt:Hilbert": [
+      "3",
+      "7",
+      "section*.110"
+    ],
+    "nt:I": [
+      "4.1",
+      "9",
+      "section*.133"
+    ],
+    "nt:K": [
+      "1",
+      "1",
+      "section*.21"
+    ],
+    "nt:L": [
+      "1",
+      "1",
+      "section*.7"
+    ],
+    "nt:Lambda": [
+      "3.1",
+      "7",
+      "section*.114"
+    ],
+    "nt:Lone": [
+      "2.1",
+      "3",
+      "section*.53"
+    ],
+    "nt:Lp": [
+      "2.1",
+      "3",
+      "section*.51"
+    ],
+    "nt:Ltwo": [
+      "2.1",
+      "3",
+      "section*.54"
+    ],
+    "nt:M": [
+      "1",
+      "1",
+      "section*.6"
+    ],
+    "nt:N": [
+      "4.1",
+      "9",
+      "section*.134"
+    ],
+    "nt:Nsq": [
+      "4.1",
+      "9",
+      "section*.135"
+    ],
+    "nt:O": [
+      "2.1",
+      "3",
+      "section*.61"
+    ],
+    "nt:Oabs": [
+      "2.1",
+      "3",
+      "section*.62"
+    ],
+    "nt:P": [
+      "2.2",
+      "4",
+      "section*.72"
+    ],
+    "nt:PSL": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "nt:PSO": [
+      "1",
+      "1",
+      "section*.20"
+    ],
+    "nt:Pminus": [
+      "2.2",
+      "4",
+      "section*.75"
+    ],
+    "nt:Pplus": [
+      "2.2",
+      "4",
+      "section*.74"
+    ],
+    "nt:R": [
+      "1",
+      "1",
+      "section*.10"
+    ],
+    "nt:Rg": [
+      "1",
+      "1",
+      "section*.18"
+    ],
+    "nt:Rh": [
+      "1",
+      "1",
+      "section*.19"
+    ],
+    "nt:Rk": [
+      "1",
+      "2",
+      "section*.33"
+    ],
+    "nt:T": [
+      "2.1",
+      "4",
+      "section*.65"
+    ],
+    "nt:U": [
+      "2.2",
+      "4",
+      "section*.68"
+    ],
+    "nt:W": [
+      "1",
+      "2",
+      "section*.38"
+    ],
+    "nt:X": [
+      "2.2",
+      "4",
+      "section*.79"
+    ],
+    "nt:Z": [
+      "2.1",
+      "3",
+      "section*.40"
+    ],
+    "nt:Zfirst": [
+      "2.1",
+      "3",
+      "section*.45"
+    ],
+    "nt:Zlast": [
+      "2.1",
+      "3",
+      "section*.46"
+    ],
+    "nt:a": [
+      "3",
+      "7",
+      "section*.112"
+    ],
+    "nt:ader": [
+      "3",
+      "7",
+      "section*.111"
+    ],
+    "nt:adjoint": [
+      "2.2",
+      "4",
+      "section*.76"
+    ],
+    "nt:b": [
+      "1",
+      "1",
+      "section*.16"
+    ],
+    "nt:back": [
+      "1",
+      "2",
+      "section*.39"
+    ],
+    "nt:bar": [
+      "1",
+      "1",
+      "section*.13"
+    ],
+    "nt:c": [
+      "4.1",
+      "9",
+      "section*.131"
+    ],
+    "nt:calE": [
+      "2.2",
+      "4",
+      "section*.80"
+    ],
+    "nt:calH": [
+      "2.2",
+      "4",
+      "section*.67"
+    ],
+    "nt:chi": [
+      "3",
+      "8",
+      "section*.120"
+    ],
+    "nt:choice": [
+      "4.2",
+      "10",
+      "section*.143"
+    ],
+    "nt:complex": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "nt:contract": [
+      "2.2",
+      "4",
+      "section*.78"
+    ],
+    "nt:d": [
+      "1",
+      "1",
+      "section*.31"
+    ],
+    "nt:delta": [
+      "3",
+      "8",
+      "section*.129"
+    ],
+    "nt:derivative": [
+      "2.3",
+      "6",
+      "section*.99"
+    ],
+    "nt:diff": [
+      "1",
+      "1",
+      "section*.27"
+    ],
+    "nt:e": [
+      "1",
+      "1",
+      "section*.24"
+    ],
+    "nt:eR": [
+      "2.3",
+      "6",
+      "section*.104"
+    ],
+    "nt:eminusR": [
+      "2.3",
+      "6",
+      "section*.106"
+    ],
+    "nt:epsilon": [
+      "3.1",
+      "7",
+      "section*.115"
+    ],
+    "nt:er": [
+      "2.2",
+      "4",
+      "section*.84"
+    ],
+    "nt:eta": [
+      "2.2",
+      "5",
+      "section*.89"
+    ],
+    "nt:eu": [
+      "4.1",
+      "9",
+      "section*.138"
+    ],
+    "nt:exp": [
+      "1",
+      "1",
+      "section*.26"
+    ],
+    "nt:f": [
+      "1",
+      "1",
+      "section*.28"
+    ],
+    "nt:firstder": [
+      "3",
+      "8",
+      "section*.119"
+    ],
+    "nt:ford": [
+      "2.3",
+      "6",
+      "section*.100"
+    ],
+    "nt:frame": [
+      "1",
+      "1",
+      "section*.8"
+    ],
+    "nt:g": [
+      "1",
+      "1",
+      "section*.15"
+    ],
+    "nt:gaussfreq": [
+      "3",
+      "8",
+      "section*.128"
+    ],
+    "nt:gaussphase": [
+      "3",
+      "8",
+      "section*.125"
+    ],
+    "nt:gc": [
+      "4.1",
+      "9",
+      "section*.130"
+    ],
+    "nt:genericF": [
+      "2.2",
+      "4",
+      "section*.82"
+    ],
+    "nt:glog": [
+      "4.2",
+      "10",
+      "section*.144"
+    ],
+    "nt:group": [
+      "1",
+      "1",
+      "section*.4"
+    ],
+    "nt:h": [
+      "1",
+      "1",
+      "section*.17"
+    ],
+    "nt:horomap": [
+      "2.2",
+      "4",
+      "section*.77"
+    ],
+    "nt:i": [
+      "1",
+      "1",
+      "section*.22"
+    ],
+    "nt:identity": [
+      "2.1",
+      "3",
+      "section*.47"
+    ],
+    "nt:indicator": [
+      "2.2",
+      "4",
+      "section*.73"
+    ],
+    "nt:infty": [
+      "2.1",
+      "3",
+      "section*.56"
+    ],
+    "nt:inner": [
+      "1",
+      "1",
+      "section*.12"
+    ],
+    "nt:inverse": [
+      "3",
+      "8",
+      "section*.122"
+    ],
+    "nt:j": [
+      "2.1",
+      "3",
+      "section*.44"
+    ],
+    "nt:k": [
+      "1",
+      "2",
+      "section*.32"
+    ],
+    "nt:kappa": [
+      "2.1",
+      "3",
+      "section*.64"
+    ],
+    "nt:log": [
+      "1",
+      "1",
+      "section*.25"
+    ],
+    "nt:m": [
+      "2.1",
+      "3",
+      "section*.42"
+    ],
+    "nt:matched": [
+      "3.1",
+      "7",
+      "section*.116"
+    ],
+    "nt:matrixunit": [
+      "2.2",
+      "4",
+      "section*.88"
+    ],
+    "nt:mu": [
+      "2.1",
+      "3",
+      "section*.63"
+    ],
+    "nt:multi": [
+      "2.2",
+      "4",
+      "section*.83"
+    ],
+    "nt:multiplier": [
+      "2.3",
+      "6",
+      "section*.105"
+    ],
+    "nt:norm": [
+      "2.1",
+      "3",
+      "section*.55"
+    ],
+    "nt:normp": [
+      "2.1",
+      "3",
+      "section*.52"
+    ],
+    "nt:omega": [
+      "2.2",
+      "5",
+      "section*.94"
+    ],
+    "nt:p": [
+      "2.1",
+      "3",
+      "section*.50"
+    ],
+    "nt:phase": [
+      "3",
+      "8",
+      "section*.118"
+    ],
+    "nt:phi": [
+      "2.2",
+      "4",
+      "section*.86"
+    ],
+    "nt:phieta": [
+      "2.2",
+      "5",
+      "section*.96"
+    ],
+    "nt:pi": [
+      "1",
+      "1",
+      "section*.23"
+    ],
+    "nt:psi": [
+      "2.2",
+      "4",
+      "section*.87"
+    ],
+    "nt:psieta": [
+      "2.2",
+      "5",
+      "section*.97"
+    ],
+    "nt:q": [
+      "3",
+      "8",
+      "section*.123"
+    ],
+    "nt:qhat": [
+      "3",
+      "8",
+      "section*.126"
+    ],
+    "nt:r": [
+      "2.2",
+      "4",
+      "section*.81"
+    ],
+    "nt:r0": [
+      "4.2",
+      "10",
+      "section*.141"
+    ],
+    "nt:rate": [
+      "2.1",
+      "4",
+      "section*.66"
+    ],
+    "nt:real": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "nt:rho": [
+      "1",
+      "2",
+      "section*.36"
+    ],
+    "nt:rstar": [
+      "4.1",
+      "9",
+      "section*.136"
+    ],
+    "nt:s": [
+      "1",
+      "1",
+      "section*.14"
+    ],
+    "nt:scalarphase": [
+      "3",
+      "8",
+      "section*.124"
+    ],
+    "nt:sgn": [
+      "2.4",
+      "7",
+      "section*.108"
+    ],
+    "nt:sigma": [
+      "2.2",
+      "4",
+      "section*.71"
+    ],
+    "nt:sigma0": [
+      "4.2",
+      "10",
+      "section*.140"
+    ],
+    "nt:sigmastar": [
+      "4.1",
+      "9",
+      "section*.137"
+    ],
+    "nt:smooth": [
+      "1",
+      "1",
+      "section*.29"
+    ],
+    "nt:t": [
+      "2.2",
+      "5",
+      "section*.91"
+    ],
+    "nt:tail": [
+      "2.3",
+      "6",
+      "section*.103"
+    ],
+    "nt:tensor": [
+      "2.2",
+      "5",
+      "section*.95"
+    ],
+    "nt:tests": [
+      "2.2",
+      "4",
+      "section*.85"
+    ],
+    "nt:u": [
+      "2.2",
+      "5",
+      "section*.92"
+    ],
+    "nt:ufactor": [
+      "4.1",
+      "9",
+      "section*.132"
+    ],
+    "nt:unmatched": [
+      "3.1",
+      "7",
+      "section*.117"
+    ],
+    "nt:v": [
+      "1",
+      "2",
+      "section*.34"
+    ],
+    "nt:vector": [
+      "1",
+      "1",
+      "section*.11"
+    ],
+    "nt:w": [
+      "2.2",
+      "4",
+      "section*.70"
+    ],
+    "nt:xi": [
+      "1",
+      "2",
+      "section*.35"
+    ],
+    "nt:xisquared": [
+      "3",
+      "8",
+      "section*.127"
+    ],
+    "nt:y": [
+      "1",
+      "1",
+      "section*.9"
+    ],
+    "nt:z": [
+      "3",
+      "8",
+      "section*.121"
+    ],
+    "nt:zeta": [
+      "2.2",
+      "5",
+      "section*.90"
+    ],
+    "sec:introduction": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:model": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:phase": [
+      "3",
+      "7",
+      "section.3"
+    ],
+    "sec:proof": [
+      "4",
+      "9",
+      "section.4"
+    ]
+  },
+  "pdf": "82a032314a94b76c63099355067431d0e9c5314fbda0a446c5b55df4d87f0871",
+  "review": {
+    "items": {
+      "70:\\mathrm{GL}_1": {
+        "reason": "general linear group named only in the titles of cited papers",
+        "row": 0
+      },
+      "70:\\mathrm{GL}_2": {
+        "reason": "general linear group named only in the titles of cited papers",
+        "row": 0
+      }
+    },
+    "source": "5491bcc0f772ee9bb1894bf1364fcbc8bb0870b6f8b2109391f3e9067034c965"
+  },
+  "source": "5491bcc0f772ee9bb1894bf1364fcbc8bb0870b6f8b2109391f3e9067034c965",
+  "version": "1.0"
+}
